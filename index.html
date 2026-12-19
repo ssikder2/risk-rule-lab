@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risk Rule Lab — checkout rule playground</title>
+  <meta name="description" content="Tune point-based checkout risk rules and replay a labeled batch of made-up transactions.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Risk Rule Lab</div>
+      <p class="tagline">Turn checkout risk rules on or off, change their points and cutoffs, and replay 300 labeled
+        transactions to see which fraud gets caught and which good customers get blocked.</p>
+      <p class="inspired">Inspired by problems in online payments risk. All data is made up.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="layout">
+      <section class="panel" aria-labelledby="rules-title">
+        <h2 id="rules-title">Rules</h2>
+        <p class="hint">Each matching rule adds its points. The total decides the outcome.</p>
+        <div id="rule-list"></div>
+
+        <h3>Cutoffs</h3>
+        <div class="cutoffs">
+          <label>Review at <input id="review-at" type="number" min="0" max="300" step="5"></label>
+          <label>Decline at <input id="decline-at" type="number" min="0" max="300" step="5"></label>
+        </div>
+        <p id="cutoff-note" class="cutoff-note"></p>
+        <button id="reset-button" class="button secondary" type="button">Reset to defaults</button>
+      </section>
+
+      <section class="panel" aria-labelledby="results-title">
+        <h2 id="results-title">Replay results</h2>
+        <p class="hint">Updates live as you edit the rules.</p>
+        <div id="metrics" class="metric-grid"></div>
+        <div id="outcome-bars" class="outcome-bars"></div>
+        <div class="legend">
+          <span><i class="swatch seg-decline"></i>Declined</span>
+          <span><i class="swatch seg-review"></i>Review</span>
+          <span><i class="swatch seg-approve"></i>Approved</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="compare-title">
+      <h2 id="compare-title">Compare versions</h2>
+      <p class="hint">Version A starts as the defaults and B as a stricter example. Save your current rules into
+        either slot, or load a slot back into the editor.</p>
+      <div class="button-row">
+        <button id="save-a" class="button" type="button">Save current as A</button>
+        <button id="save-b" class="button" type="button">Save current as B</button>
+        <button id="load-a" class="button secondary" type="button">Load A</button>
+        <button id="load-b" class="button secondary" type="button">Load B</button>
+        <span id="saved-status" class="muted" role="status"></span>
+      </div>
+      <div id="comparison"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="table-title">
+      <div class="panel-head">
+        <h2 id="table-title">Transactions</h2>
+        <label class="filter">Show <select id="filter"></select></label>
+      </div>
+      <p id="table-count" class="hint"></p>
+      <div class="table-wrap">
+        <table class="tx-table">
+          <thead>
+            <tr><th>ID</th><th class="num">Amount</th><th>Category</th><th>Card → Ship</th>
+              <th>Signals</th><th>Decision</th><th>Actual</th></tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="https://github.com/ssikder2/risk-rule-lab">Built by Shams Sikder with Claude Code</a>
+    </div>
+  </footer>
+
+  <!-- Plain scripts (not modules) so the page also works when opened straight from disk. Order matters. -->
+  <script src="data/transactions.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/replay.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
